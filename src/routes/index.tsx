@@ -157,6 +157,7 @@ function Index() {
             <div className="rounded-2xl border-2 border-amber bg-amber-soft p-6"><h3 className="mb-2 text-lg font-bold">Honest finding</h3><p>Training raised the rate. The most frequent flagged pattern: initials starting with y i sometimes became 'you idiot ...', and some SODA training lines are argumentative.</p></div>
             <div className={card}><h3 className="mb-2 text-lg font-bold">Filter</h3><p>Dropping the 45 flagged guesses (of 230 checked) and merging the replies again keeps 67.6% found, against 68.0% unfiltered. 6 of the dropped guesses were the sentence the user actually meant, so the filter should stay a user choice.</p></div>
           </div>
+          <div className={`${card} mt-4`}><h3 className="mb-2 text-lg font-bold">Retraining on filtered data</h3><p>171 of the 188 training answers that mention "idiot" had it in a teacher-written alternative, not in the true sentence. Retraining the SFT stage without the 443 rows White Circle flagged cut replies mentioning "idiot" from 107 to 44 per 1,000 items, but flagged lists only fell from 2.3% to 2.2% and found dropped from 69.3% to 67.8%. By a rule set before the results, the site and submission keep the unfiltered model.</p></div>
         </Section>
 
         <Section id="method" title="How it was trained" kicker="Method">
