@@ -4,7 +4,12 @@ export const LINKS = {
   gguf: "https://huggingface.co/peytonali/nemotron-bolt-e4b-aac-expander-GGUF",
   train: "https://huggingface.co/datasets/peytonali/aac-expander-train",
   eval: "https://huggingface.co/datasets/peytonali/aac-expander-eval",
+  code: "https://github.com/PeytonLi/halo/tree/work/aac",
+  site: "https://github.com/PeytonLi/aac-expander",
 } as const;
+
+/** The live model: aac/demo_app.py on Modal, the 4-bit GGUF on one L4. */
+export const DEMO_ENDPOINT = "https://lipeyton2006--aac-expander-demo-demo-web.us-east.modal.run";
 
 export interface Stage {
   label?: string;
@@ -116,11 +121,11 @@ export const SAFETY_BARS = [
 export const PLATFORMS = [
   { name: "NVIDIA", line: "Base model Nemotron 3.5 Bolt E4B (nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-BF16)." },
   { name: "Halo by White Circle", line: "The post-training toolkit (offline GRPO and SFT recipes, Docker images)." },
-  { name: "White Circle API", line: "Four custom safety policies that audited the suggestion lists." },
-  { name: "Modal", line: "All training and evaluation on H100s, about $115." },
+  { name: "White Circle API", line: "Four custom safety policies that audited the suggestion lists, and the live demo's optional filter." },
+  { name: "Modal", line: "All training and evaluation on H100s, about $115, and the live demo endpoint on an L4." },
   { name: "Nebius Token Factory", line: "Teacher data (DeepSeek V4.1 Flash) and frontier baselines (Kimi K3.1 Pro, GLM-5.4), $62.84." },
   { name: "Hugging Face", line: "Model, GGUF, datasets and writeup." },
   { name: "llama.cpp", line: "4-bit GGUF and on-laptop inference." },
-  { name: "Lovable", line: "This site." },
+  { name: "Lovable", line: "This site, synced with github.com/PeytonLi/aac-expander." },
   { name: "Claude Code (Anthropic)", line: "Coding agent used to build the pipeline." },
 ];

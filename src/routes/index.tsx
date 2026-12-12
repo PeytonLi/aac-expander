@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import { ArrowRight, Cpu, Database, ExternalLink, FlaskConical, Layers, MessageSquareText, Sparkles } from "lucide-react";
 import { Demo } from "@/components/site/Demo";
+import { LiveDemo } from "@/components/site/LiveDemo";
 import { HBars, PairedBars, RepliesLine } from "@/components/site/Charts";
 import { DEVICE_TABLE, FRONTIER_BARS, FRONTIER_TABLE, LINKS, PLATFORMS, RESULTS, RESULT_NOTES, SAFETY_BARS, USER_TEST } from "@/data/aac";
 
@@ -21,7 +22,7 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-const NAV = [["demo", "Demo"], ["results", "Results"], ["frontier", "Frontier"], ["on-device", "On device"], ["user-test", "User test"], ["safety", "Safety"], ["method", "Method"], ["platforms", "Platforms"]] as const;
+const NAV = [["live", "Try it live"], ["demo", "Examples"], ["results", "Results"], ["frontier", "Frontier"], ["on-device", "On device"], ["user-test", "User test"], ["safety", "Safety"], ["method", "Method"], ["platforms", "Platforms"]] as const;
 
 function Ext({ href, children, className = "" }: { href: string; children: ReactNode; className?: string }) {
   return <a href={href} target="_blank" rel="noopener noreferrer" className={className}>{children}<span className="sr-only"> (opens in a new tab)</span></a>;
@@ -66,14 +67,19 @@ function Index() {
             <div className={card}><p className="text-4xl font-extrabold text-primary">4.9 GiB</p><p className="mt-2 text-base">Runs offline on a laptop as a 4.9 GiB 4-bit GGUF</p></div>
           </div>
           <div className="mt-10 flex flex-wrap gap-3">
-            <a href="#demo" className={`${btn} bg-primary text-primary-foreground hover:bg-primary/90`}>Try the demo <ArrowRight className="size-5" aria-hidden /></a>
+            <a href="#live" className={`${btn} bg-primary text-primary-foreground hover:bg-primary/90`}>Try it live <ArrowRight className="size-5" aria-hidden /></a>
             <Ext href={LINKS.writeup} className={`${btn} border-2 border-foreground bg-card hover:bg-muted`}>Read the writeup <ExternalLink className="size-4" aria-hidden /></Ext>
             <Ext href={LINKS.model} className={`${btn} border-2 border-input bg-card hover:bg-muted`}>Model on Hugging Face <ExternalLink className="size-4" aria-hidden /></Ext>
           </div>
         </section>
 
-        <Section id="demo" title="Interactive demo" kicker="Demo">
-          <p className="mb-8 rounded-lg border-l-4 border-primary bg-teal-soft p-4 text-base">Real outputs from the trained model on held-out test items, precomputed; the model runs on-device, not in this page.</p>
+        <Section id="live" title="Try it live" kicker="Live demo">
+          <p className="mb-8 max-w-3xl rounded-lg border-l-4 border-primary bg-teal-soft p-4 text-base">This calls the trained model itself: the same 4-bit GGUF that runs on the laptop, on one Modal L4 GPU, with the eval's decoding (one greedy reply plus sampled ones, merged). The demo stores nothing; with the White Circle check on, the conversation and guesses are sent to White Circle's API to be checked.</p>
+          <LiveDemo />
+        </Section>
+
+        <Section id="demo" title="Held-out examples" kicker="Examples">
+          <p className="mb-8 rounded-lg border-l-4 border-primary bg-teal-soft p-4 text-base">Real outputs from the trained model on held-out test items, precomputed from the evaluation run.</p>
           <Demo />
         </Section>
 
@@ -187,7 +193,7 @@ function Index() {
 
         <Section id="links" title="Links" kicker="Resources">
           <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {[["Writeup", LINKS.writeup], ["Model", LINKS.model], ["GGUF", LINKS.gguf], ["Training data", LINKS.train], ["Eval data and per-item results", LINKS.eval]].map(([l, h]) => (
+            {[["Writeup", LINKS.writeup], ["Training code", LINKS.code], ["Site code", LINKS.site], ["Model", LINKS.model], ["GGUF", LINKS.gguf], ["Training data", LINKS.train], ["Eval data and per-item results", LINKS.eval]].map(([l, h]) => (
               <li key={h}><Ext href={h as string} className={`${card} flex h-full items-center justify-between gap-3 hover:border-primary`}><span className="min-w-0"><span className="block text-lg font-bold">{l}</span><span className="block truncate text-sm text-muted-foreground">{(h as string).replace("https://", "")}</span></span><ExternalLink className="size-5 shrink-0 text-primary" aria-hidden /></Ext></li>
             ))}
           </ul>
